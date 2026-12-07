@@ -50,5 +50,10 @@ namespace WebApplication2.Controllers
             return Json(new { Id = search.Id , Name = search.Name , Price = search.minPrice});
         }
 
+        [HttpGet("Page")]
+        public IActionResult Index()
+        {
+            return View();
+        }
     }
 }
