@@ -25,6 +25,18 @@ namespace WebApplication2
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+            app.MapControllerRoute
+                (name: "Products",
+                pattern: "{controller}/{action}/{id:int?}",
+                defaults : new
+                {
+                    controller = "Products" ,
+                    action = "GetProducts"
+
+                }
+                );
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
