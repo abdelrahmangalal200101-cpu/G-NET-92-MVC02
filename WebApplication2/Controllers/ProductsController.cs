@@ -31,5 +31,24 @@ namespace WebApplication2.Controllers
         {
             return Json(new Product(7, "Mouse", 99, "Electronics"));
         }
+
+        [HttpGet("search")]
+        public IActionResult Search(int id, string name)
+        {
+            return Json(new { Message = "Simple Binding", Id = id, Name = name });
+        }
+
+        [HttpGet("getItem/{id:int}")]
+        public IActionResult GetItem([FromRoute] int id, [FromQuery] string name)
+        {
+            return Json(new { Message = "Explicit Binding", Id = id, Name = name });
+        }
+
+        [HttpGet("GetItemByPrice")]
+        public IActionResult GetItemByPrice (Searching search) 
+        {
+            return Json(new { Id = search.Id , Name = search.Name , Price = search.minPrice});
+        }
+
     }
 }
