@@ -79,6 +79,7 @@ namespace WebApplication2.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
 
         public async Task<IActionResult> Edit([FromRoute] int id, PlanEditViewModel UpdatedPlan, CancellationToken ct)
         {
