@@ -36,7 +36,8 @@ namespace WebApplication2.Controllers
 
             if (plan is null)
             {
-                return NotFound();
+                TempData["ErrorMessage"] = "This Plan Is Not Here Actually";
+                return RedirectToAction(nameof(Index));
             }
 
             if (!plan.IsActive)
