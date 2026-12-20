@@ -45,9 +45,10 @@
                 <div class="field">
                     <label asp-for="DurationDays"></label>
                     <div class="input-group-r">
-                        <input asp-for="DurationDays" type="number" min="1" max="365" class="input-r" />
+                        <input asp-for="DurationDays" type="number" class="input-r" />
                         <span class="addon">days</span>
                     </div>
+                    <span asp-validation-for="DurationDays"></span>
                 </div>
                 <div class="field full">
                     <label asp-for="Description"></label>

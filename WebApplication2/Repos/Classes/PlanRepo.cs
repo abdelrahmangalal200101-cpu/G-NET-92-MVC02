@@ -25,5 +25,18 @@ namespace WebApplication2.Repos.Classes
             var plan = await _context.Plans.FindAsync([id], ct);
             return plan;
         }
+
+        public async Task<int> UpdatedAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _context.SaveChangesAsync(ct);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+        }
     }
 }
