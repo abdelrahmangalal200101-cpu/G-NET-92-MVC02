@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using WebApplication2.Contexts;
+using WebApplication2.Repos.Classes;
+using WebApplication2.Repos.Interfaces;
+
 namespace WebApplication2
 {
     public class Program
@@ -8,6 +13,12 @@ namespace WebApplication2
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IPlanRepo, PlanRepo>();
+            builder.Services.AddScoped<IMemberShipRepo, MemberShipRepo>();
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
 
             var app = builder.Build();
 
