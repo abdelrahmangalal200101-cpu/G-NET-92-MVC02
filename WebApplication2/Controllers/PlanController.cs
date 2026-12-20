@@ -4,6 +4,7 @@ using WebApplication2.Contexts;
 using WebApplication2.Enteties;
 using WebApplication2.Repos.Classes;
 using WebApplication2.Repos.Interfaces;
+using WebApplication2.ViewModels.Plans;
 
 namespace WebApplication2.Controllers
 {
@@ -22,7 +23,18 @@ namespace WebApplication2.Controllers
         public async Task<IActionResult> Index()
         {
             var plans = await _planrepo.GetAllAsync();
-            return View(plans);
+
+            var PlanViewModel = plans.Select(p => new PlanIndexViewModel
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                DurationDays = p.DurationDays,
+                Price = p.Price,
+                IsActive = p.IsActive,
+
+            });
+            return View(PlanViewModel);
         }
 
         [HttpGet]
@@ -53,14 +65,22 @@ namespace WebApplication2.Controllers
                 return BadRequest();
             }
 
-            return View(plan);
+            var UpdatedPlan = new PlanEditViewModel()
+            {
+                PlanName = plan.Name,
+                Description = plan.Description,
+                DurationDays = plan.DurationDays,
+                Price = plan.Price,
+            };
+
+            return View(UpdatedPlan);
 
 
         }
 
         [HttpPost]
 
-        public async Task<IActionResult> Edit([FromRoute] int id, Plan UpdatedPlan, CancellationToken ct)
+        public async Task<IActionResult> Edit([FromRoute] int id, PlanEditViewModel UpdatedPlan, CancellationToken ct)
         {
 
             if (!ModelState.IsValid) return View(UpdatedPlan);
