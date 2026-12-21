@@ -18,6 +18,8 @@ namespace WebApplication2
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMemberShipRepo, MemberShipRepo>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberRepository , MemberRepository>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
