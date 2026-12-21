@@ -102,5 +102,33 @@ namespace WebApplication2.Services.Classes
             return true;
 
         }
+
+        public async Task<bool> ToggleAction(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepo.GetPlanbyId(id, ct);
+
+            if (plan is null)
+            {
+                return false;
+            }
+
+            var hasActiveMembership = await _memberShipRepo.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.UtcNow, ct);
+
+            if (hasActiveMembership)
+            {
+                return false;
+            }
+
+            plan.IsActive = !plan.IsActive;
+
+            var result = await _planRepo.UpdatedAsync(ct);
+
+            if(result == 0)
+            {
+                return false;
+            }
+            return true;
+ 
+        }
     }
 }

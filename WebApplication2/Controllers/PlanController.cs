@@ -60,5 +60,20 @@ namespace WebApplication2.Controllers
 
 
         }
+
+        public async Task<IActionResult> ToggleAction(int id , CancellationToken ct)
+        {
+
+            var result = await _planService.ToggleAction(id, ct);
+
+            if (!result)
+            {
+                TempData["ErrorMessage"] = "Status Not Changed";
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData["SuccessMessage"] = "Status Changed Successfully";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

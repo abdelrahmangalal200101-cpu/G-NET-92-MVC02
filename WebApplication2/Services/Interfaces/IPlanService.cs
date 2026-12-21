@@ -9,5 +9,7 @@ namespace WebApplication2.Services.Interfaces
         Task<PlanEditViewModel> GetUpdatedPlan(int id, CancellationToken ct = default);
 
         Task<bool> UpdatePlanAsync(int id, PlanEditViewModel updatedPlan, CancellationToken ct = default);
+
+        Task<bool> ToggleAction(int id, CancellationToken ct = default);
     }
 }
