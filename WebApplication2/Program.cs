@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using WebApplication2.Contexts;
 using WebApplication2.Repos.Classes;
 using WebApplication2.Repos.Interfaces;
+using WebApplication2.Services.Classes;
+using WebApplication2.Services.Interfaces;
 
 namespace WebApplication2
 {
@@ -15,6 +17,7 @@ namespace WebApplication2
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IPlanRepo, PlanRepo>();
             builder.Services.AddScoped<IMemberShipRepo, MemberShipRepo>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

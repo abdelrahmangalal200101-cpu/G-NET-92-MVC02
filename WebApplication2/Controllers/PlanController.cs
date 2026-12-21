@@ -1,80 +1,41 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Numerics;
 using WebApplication2.Contexts;
 using WebApplication2.Enteties;
 using WebApplication2.Repos.Classes;
 using WebApplication2.Repos.Interfaces;
+using WebApplication2.Services.Interfaces;
 using WebApplication2.ViewModels.Plans;
 
 namespace WebApplication2.Controllers
 {
     public class PlanController : Controller
     {
+        private readonly IPlanService _planService;
 
-        private IPlanRepo _planrepo;
-        private readonly IMemberShipRepo _membershipRepo;
-
-        public PlanController( IPlanRepo planRepo , IMemberShipRepo membershipRepo)
+        public PlanController(IPlanService planService)
         {
-            _planrepo = planRepo;
-            _membershipRepo = membershipRepo;
+            _planService = planService;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans = await _planrepo.GetAllAsync();
-
-            var PlanViewModel = plans.Select(p => new PlanIndexViewModel
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                DurationDays = p.DurationDays,
-                Price = p.Price,
-                IsActive = p.IsActive,
-
-            });
-            return View(PlanViewModel);
+            var plans = await _planService.GetAllPlans(ct);
+            return View(plans);
         }
 
         [HttpGet]
         public async Task<IActionResult> Edit([FromRoute] int id , CancellationToken ct )
         {
-            if (id <= 0) 
-            {
-                return NotFound();
-            };
+            var UpdatedPlan = await _planService.GetUpdatedPlan(id, ct);
 
-            var plan = await _planrepo.GetPlanbyId(id, ct);
-
-            if (plan is null)
+            if (UpdatedPlan is null)
             {
-                TempData["ErrorMessage"] = "This Plan Is Not Here Actually";
+                TempData["ErrorMessage"] = "Plan not found or cannot be edited while active memberships exist.";
                 return RedirectToAction(nameof(Index));
             }
-
-            if (!plan.IsActive)
-            {
-                return BadRequest();
-            }
-
-            var hasActiveMembership = await _membershipRepo.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.UtcNow, ct);
-
-            if (hasActiveMembership)
-            {
-                return BadRequest();
-            }
-
-            var UpdatedPlan = new PlanEditViewModel()
-            {
-                PlanName = plan.Name,
-                Description = plan.Description,
-                DurationDays = plan.DurationDays,
-                Price = plan.Price,
-            };
-
             return View(UpdatedPlan);
-
 
         }
 
@@ -86,54 +47,17 @@ namespace WebApplication2.Controllers
 
             if (!ModelState.IsValid) return View(UpdatedPlan);
 
-            if (id <= 0)
-            {
-                TempData["ErrorMessage"] = "This Plan Not Found";
-                return RedirectToAction(nameof(Index));
-            }
-            var plan = await _planrepo.GetPlanbyId(id, ct);
+            var isUpdated = await _planService.UpdatePlanAsync(id, UpdatedPlan, ct);
 
-            if (plan is null)
-            {
-                TempData["ErrorMessage"] = "This Plan Is Not Here Actually";
-                return RedirectToAction(nameof(Index));
-            }
-
-            if (!plan.IsActive)
-            {
-                TempData["ErrorMessage"] = "Cannot Edit This Plan";
-                 return  RedirectToAction(nameof(Index));
-            }
-
-            var hasActiveMembership = await _membershipRepo.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.UtcNow, ct);
-
-            if (hasActiveMembership)
+            if(!isUpdated)
             {
                 TempData["ErrorMessage"] = "Cannot Edit This Plan";
                 return RedirectToAction(nameof(Index));
             }
 
-            plan.Description = UpdatedPlan.Description;
-            plan.DurationDays = UpdatedPlan.DurationDays;
-            plan.Price = UpdatedPlan.Price;
+            TempData["SuccessMessage"] = "Plan Updated Successfully";
+            return RedirectToAction(nameof(Index));
 
-            var isUpadted = await _planrepo.UpdatedAsync(ct);
-
-            if(isUpadted > 0)
-            {
-                TempData["SuccessMessage"] = "Updated Successfully";
-                return RedirectToAction(nameof(Index));
-            }
-            else
-            {
-                TempData["ErrorMessage"] = "Failed To Update!";
-                return RedirectToAction(nameof(Index));
-            }
-
-
-
-
-            
 
         }
     }
