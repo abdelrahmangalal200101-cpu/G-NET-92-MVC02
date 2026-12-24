@@ -1,6 +1,14 @@
-﻿namespace WebApplication2.Repos.Interfaces
+﻿using System.Linq.Expressions;
+using WebApplication2.Enteties;
+
+namespace WebApplication2.Repos.Interfaces
 {
     public interface IMemberRepository
     {
+        Task<IEnumerable<Member>> GetMembersAsync(CancellationToken ct = default);
+
+        Task<Member?> GetFirstOrDefualt(Expression<Func<Member, bool>> condition , bool tracking = false, CancellationToken ct = default);
+
+        Task<Member> GetMemberWithCurrentorUpcomingMemberShips(int memberId , CancellationToken ct = default);
     }
 }

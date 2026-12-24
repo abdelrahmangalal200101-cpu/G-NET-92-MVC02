@@ -11,9 +11,22 @@ namespace WebApplication2.Controllers
         {
             _memberService = memberService;
         }
-        public IActionResult Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            return View();
+            var members = await _memberService.GetMembersAsync(ct);
+            return View(members);
+        }
+
+        public async Task<IActionResult> Details(int id , CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberAsync(id);
+            if(member == null)
+            {
+                TempData["ErrorMessage"] = "Member Not Foumd";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(member);
         }
     }
 }
