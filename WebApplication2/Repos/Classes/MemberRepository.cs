@@ -15,6 +15,17 @@ namespace WebApplication2.Repos.Classes
             _gymDbContext = gymDbContext;
         }
 
+        public async Task<int> AddMember(Member member, CancellationToken ct = default)
+        {
+            _gymDbContext.Members.Add(member);
+            return await _gymDbContext.SaveChangesAsync();
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
+        {
+            return await _gymDbContext.Members.AnyAsync(predicate, ct);
+        }
+
         public async Task<Member?> GetFirstOrDefualt(Expression<Func<Member, bool>> condition, bool tracking = false, CancellationToken ct = default)
         {
             IQueryable<Member> query = tracking ? _gymDbContext.Members : _gymDbContext.Members.AsNoTracking();

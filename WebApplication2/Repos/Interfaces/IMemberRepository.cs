@@ -10,5 +10,11 @@ namespace WebApplication2.Repos.Interfaces
         Task<Member?> GetFirstOrDefualt(Expression<Func<Member, bool>> condition , bool tracking = false, CancellationToken ct = default);
 
         Task<Member> GetMemberWithCurrentorUpcomingMemberShips(int memberId , CancellationToken ct = default);
+
+        Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate , CancellationToken ct = default);
+
+        Task<int> AddMember(Member member , CancellationToken ct = default);
+
+
     }
 }
