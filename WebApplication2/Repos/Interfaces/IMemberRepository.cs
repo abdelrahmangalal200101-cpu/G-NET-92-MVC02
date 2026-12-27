@@ -15,6 +15,8 @@ namespace WebApplication2.Repos.Interfaces
 
         Task<int> AddMember(Member member , CancellationToken ct = default);
 
+        Task<int> UpdateAsync(CancellationToken ct = default);
+
 
     }
 }

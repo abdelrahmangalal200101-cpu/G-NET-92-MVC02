@@ -10,5 +10,9 @@ namespace WebApplication2.Services.Interfaces
 
         Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default);
 
+        Task<UpdateMemberViewModel> GetMemberToUpdate(int memberId, CancellationToken ct = default);
+
+        Task<bool> UpdateMember(int id ,UpdateMemberViewModel model, CancellationToken ct = default);
+
     }
 }

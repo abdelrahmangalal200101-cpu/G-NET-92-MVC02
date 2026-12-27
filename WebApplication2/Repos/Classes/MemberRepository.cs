@@ -47,5 +47,18 @@ namespace WebApplication2.Repos.Classes
 
             return Member;
         }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await _gymDbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex.Message);
+                return 0;
+            }
+        }
     }
 }

@@ -68,6 +68,36 @@ namespace WebApplication2.Services.Classes
             return memberViewModels;
         }
 
+        public async Task<UpdateMemberViewModel> GetMemberToUpdate(int memberId, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetFirstOrDefualt(m => m.Id == memberId , ct : ct);
 
+            var memberUpdateViewModel = _mapper.Map<UpdateMemberViewModel>(member);
+
+            return memberUpdateViewModel;
+
+
+        }
+
+        public async Task<bool> UpdateMember(int id, UpdateMemberViewModel model, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetFirstOrDefualt(m => m.Id == id , true , ct);
+
+            if (member == null)
+            {
+                return false;
+            }
+
+            var isDuplicate = await _memberRepository.AnyAsync(
+                 m => m.Id != id && m.Email == model.Email || m.Phone == model.Phone);
+
+            if (isDuplicate)
+                return false;
+
+            _mapper.Map(model, member);
+
+            return await _memberRepository.UpdateAsync(ct) > 0;
+
+        }
     }
 }

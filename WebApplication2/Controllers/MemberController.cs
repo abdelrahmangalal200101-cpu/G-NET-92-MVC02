@@ -38,6 +38,7 @@ namespace WebApplication2.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
 
         public async Task<IActionResult> Create(CreateMemberViewModel model , CancellationToken ct)
         {
@@ -57,6 +58,46 @@ namespace WebApplication2.Controllers
 
 
             TempData["SuccessMessage"] = "Member Created Succefully.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        
+        public async Task<IActionResult> Edit (int id , CancellationToken ct)
+        {
+            if(id <= 0)
+            {
+                TempData["ErrorMessage"] = "This Id Is not Defined";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var member = await _memberService.GetMemberToUpdate(id , ct);
+
+            return View(member);
+
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+
+        public async Task<IActionResult> Edit (int id , UpdateMemberViewModel model ,  CancellationToken ct)
+        {
+            if (!ModelState.IsValid) 
+            {
+                return View(model);
+            }
+
+            var result = await _memberService.UpdateMember(id , model , ct);
+
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "Couldnt Update Member");
+                return View(model);
+            }
+
+
+
+            TempData["SuccessMessage"] = "Updated Succefully";
             return RedirectToAction(nameof(Index));
         }
 

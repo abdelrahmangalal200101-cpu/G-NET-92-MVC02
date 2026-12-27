@@ -57,7 +57,7 @@
         </div>
     </aside>
     <div class="scrim" data-nav-toggle></div>
-    <div class="container">
+    <div class="container ms-5">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
@@ -73,7 +73,6 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
-    @await RenderSectionAsync("JSValidateEdit", required: false)
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
