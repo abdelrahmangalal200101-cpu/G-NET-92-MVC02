@@ -14,5 +14,7 @@ namespace WebApplication2.Services.Interfaces
 
         Task<bool> UpdateMember(int id ,UpdateMemberViewModel model, CancellationToken ct = default);
 
+        Task<bool> DeleteMemberAsync(int id , CancellationToken ct = default);
+
     }
 }

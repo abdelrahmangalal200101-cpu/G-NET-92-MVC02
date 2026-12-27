@@ -101,5 +101,42 @@ namespace WebApplication2.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet] 
+
+        public async Task<IActionResult> Delete(int id , CancellationToken ct)
+        {
+            var member = await _memberService.GetMemberAsync(id , ct);
+
+            if(member == null)
+            {
+                TempData["ErrorMessage"] = "This Member Not Found";
+                return View(nameof(Index));
+            }
+
+            return View(member);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("Delete")]
+
+        public async Task<IActionResult> DeleteConfirmation(int id, CancellationToken ct)
+        {
+            var result = await _memberService.DeleteMemberAsync(id , ct);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Member Deleted Succesfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Member Not Deleted Succesfully";
+
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+
     }
 }

@@ -17,6 +17,8 @@ namespace WebApplication2.Repos.Interfaces
 
         Task<int> UpdateAsync(CancellationToken ct = default);
 
+        Task<int> DeleteMemberAsync (Member entity , CancellationToken ct = default);
+
 
     }
 }

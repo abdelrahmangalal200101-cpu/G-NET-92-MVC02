@@ -10,11 +10,13 @@ namespace WebApplication2.Services.Classes
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
+        private readonly IMemberShipRepo _memberShipRepo;
 
-        public MemberService(IMemberRepository memberRepository , IMapper mapper)
+        public MemberService(IMemberRepository memberRepository , IMapper mapper , IMemberShipRepo memberShipRepo)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
+            _memberShipRepo = memberShipRepo;
         }
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
@@ -36,6 +38,18 @@ namespace WebApplication2.Services.Classes
             var affectedRows = await _memberRepository.AddMember(member, ct);
 
             return affectedRows > 0;
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.GetFirstOrDefualt(m => m.Id == id, true , ct: ct);
+
+            if(await _memberShipRepo.AnyAsync(mb => mb.MemberId == id && mb.EndDate > DateTime.Now , ct))
+            {
+                return false;
+            }
+
+            return await _memberRepository.DeleteMemberAsync(member, ct) > 0;
         }
 
         public async Task<MembersDetailsViewModel?> GetMemberAsync(int memberId, CancellationToken ct = default)
