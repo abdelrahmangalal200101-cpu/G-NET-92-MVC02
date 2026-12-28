@@ -35,7 +35,7 @@ namespace WebApplication2.Services.Classes
                 return false;
 
             var member = _mapper.Map<Member>(model);
-            var affectedRows = await _memberRepository.AddMember(member, ct);
+            var affectedRows = await _memberRepository.Add(member, ct);
 
             return affectedRows > 0;
         }
@@ -75,7 +75,7 @@ namespace WebApplication2.Services.Classes
 
         public async Task<IEnumerable<MemberViewModel>> GetMembersAsync(CancellationToken ct = default)
         {
-            var members = await _memberRepository.GetMembersAsync(ct);
+            var members = await _memberRepository.GetAllAsync(ct);
 
             var memberViewModels = _mapper.Map<IEnumerable<MemberViewModel>>(members);
 
@@ -103,7 +103,7 @@ namespace WebApplication2.Services.Classes
             }
 
             var isDuplicate = await _memberRepository.AnyAsync(
-                 m => m.Id != id && m.Email == model.Email || m.Phone == model.Phone);
+                m => m.Id != id && (m.Email == model.Email || m.Phone == model.Phone), ct);
 
             if (isDuplicate)
                 return false;
