@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using WebApplication2.Enteties;
 using WebApplication2.ViewModels.Members;
+using WebApplication2.ViewModels.Trainer;
 
 namespace WebApplication2.Profiles
 {
@@ -10,6 +11,7 @@ namespace WebApplication2.Profiles
         public MappingProfile()
         {
             MappingMember();
+            MappingTrainer();
         }
 
         private void MappingMember()
@@ -50,6 +52,11 @@ namespace WebApplication2.Profiles
                     des.UpdatedAt = DateTime.Now;
                 });
                 
+        }
+
+        private void MappingTrainer()
+        {
+            CreateMap<Trainer, TrainerViewModel>().ForMember(des => des.Specialities, opt => opt.MapFrom(src => src.Specialities.ToString()));
         }
     }
 }

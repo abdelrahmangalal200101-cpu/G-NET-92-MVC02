@@ -1,8 +1,8 @@
 ﻿using WebApplication2.Enums;
 
-namespace WebApplication2.ViewModels.Trainers
+namespace WebApplication2.ViewModels.Trainer
 {
-    public class TrainerIndexViewModel
+    public class TrainerViewModel
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
