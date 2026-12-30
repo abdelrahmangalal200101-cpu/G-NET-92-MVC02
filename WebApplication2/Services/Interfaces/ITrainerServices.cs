@@ -13,5 +13,8 @@ namespace WebApplication2.Services.Interfaces
         Task<TrainerToUpdateViewModel> GetTrainerToUpdate(int id , CancellationToken ct = default);
 
         Task<bool> UpdateTrainer(int id , TrainerToUpdateViewModel model, CancellationToken ct = default);
+
+        Task<bool> DeleteTrainerAsync(int id, CancellationToken ct = default);
+
     }
 }

@@ -11,11 +11,13 @@ namespace WebApplication2.Services.Classes
     {
         private readonly ITrainerRepository _trainerRepository;
         private readonly IMapper _mapper;
+        private readonly ISessionRepository _sessionRepository;
 
-        public TrainerServices(ITrainerRepository trainerRepository, IMapper mapper)
+        public TrainerServices(ITrainerRepository trainerRepository, IMapper mapper , ISessionRepository sessionRepository)
         {
             _trainerRepository = trainerRepository;
             _mapper = mapper;
+            _sessionRepository = sessionRepository;
         }
 
         public async Task<bool> AddTrainer(AddTrainerViewModel model, CancellationToken ct = default)
@@ -42,6 +44,18 @@ namespace WebApplication2.Services.Classes
 
 
 
+        }
+
+        public async Task<bool> DeleteTrainerAsync(int id, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.GetFirstOrDefualt(m => m.Id == id, true, ct: ct);
+
+            if (await _sessionRepository.AnyAsync(s => s.TrainerId == id && s.EndDate > DateTime.Now, ct))
+            {
+                return false;
+            }
+
+            return await _trainerRepository.DeleteMemberAsync(trainer, ct) > 0;
         }
 
         public async Task<IEnumerable<TrainerViewModel>> GetTraienrs(CancellationToken ct = default)
