@@ -57,6 +57,13 @@ namespace WebApplication2.Profiles
         private void MappingTrainer()
         {
             CreateMap<Trainer, TrainerViewModel>().ForMember(des => des.Specialities, opt => opt.MapFrom(src => src.Specialities.ToString()));
+            CreateMap<AddTrainerViewModel , Trainer>().ForMember(des => des.Address , opt => opt.MapFrom(src => new Address()
+            {
+                BuildingNumber = src.BuildingNumber,
+                City = src.City,
+                Street = src.Street,
+            })).ForMember(des => des.HireDate , opt => opt.MapFrom(src => DateOnly.FromDateTime(DateTime.Today)));
+            
         }
     }
 }

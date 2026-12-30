@@ -5,5 +5,7 @@ namespace WebApplication2.Services.Interfaces
     public interface ITrainerServices
     {
         Task<IEnumerable<TrainerViewModel>> GetTraienrs(CancellationToken ct = default);
+
+        Task<bool> AddTrainer(AddTrainerViewModel model, CancellationToken ct = default);
     }
 }
