@@ -63,7 +63,9 @@ namespace WebApplication2.Profiles
                 City = src.City,
                 Street = src.Street,
             })).ForMember(des => des.HireDate , opt => opt.MapFrom(src => DateOnly.FromDateTime(DateTime.Today)));
-            
+
+            CreateMap<Trainer, TrainerDetailsViewModel>().ForMember(des => des.Address, opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} -  {src.Address.City} - {src.Address.Street}"))
+                .ForMember(des => des.Date, opt => opt.MapFrom(src => src.DateOfBirth));
         }
     }
 }

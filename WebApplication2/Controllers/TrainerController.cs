@@ -50,5 +50,23 @@ namespace WebApplication2.Controllers
 
                 
         }
+
+        [HttpGet]
+
+        public async Task<IActionResult> Details(int id, CancellationToken ct)
+        {
+            if(id  <= 0 )
+            {
+                TempData["ErrorMessage"] = "Cant Find The Id";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var trainer = await _trainerServices.GetTrainer(id, ct);
+
+            return View(trainer);
+
+
+
+        }
     }
 }

@@ -7,7 +7,7 @@ namespace WebApplication2.Repos.Interfaces
     {
         Task<IEnumerable<T>> GetAllAsync(CancellationToken ct = default);
 
-        Task<T?> GetFirstOrDefualt(Expression<Func<T, bool>> condition, bool tracking = false, CancellationToken ct = default);
+        Task<T?> GetFirstOrDefualt(Expression<Func<T , bool>> condition, bool tracking = false, CancellationToken ct = default);
 
         Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken ct = default);
 

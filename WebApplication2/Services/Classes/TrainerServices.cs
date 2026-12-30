@@ -51,5 +51,19 @@ namespace WebApplication2.Services.Classes
 
             return trainersViewModel;
         }
+
+        public async Task<TrainerDetailsViewModel> GetTrainer(int id, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.GetFirstOrDefualt(t => t.Id == id , ct : ct);
+
+            if(trainer == null)
+            {
+                return null;
+            }
+
+            var trainerViewModel = _mapper.Map<TrainerDetailsViewModel>(trainer);
+
+            return trainerViewModel;
+        }
     }
 }
