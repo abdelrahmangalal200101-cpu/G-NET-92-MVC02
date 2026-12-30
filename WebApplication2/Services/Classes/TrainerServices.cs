@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using WebApplication2.Enteties;
+using WebApplication2.Repos.Classes;
 using WebApplication2.Repos.Interfaces;
 using WebApplication2.Services.Interfaces;
 using WebApplication2.ViewModels.Trainer;
@@ -64,6 +65,40 @@ namespace WebApplication2.Services.Classes
             var trainerViewModel = _mapper.Map<TrainerDetailsViewModel>(trainer);
 
             return trainerViewModel;
+        }
+
+        public async Task<TrainerToUpdateViewModel> GetTrainerToUpdate(int id, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.GetFirstOrDefualt(t => t.Id == id, true , ct);
+
+            if (trainer == null)
+            {
+                return null;
+            }
+
+            var trainerToUpdate = _mapper.Map<TrainerToUpdateViewModel>(trainer);
+
+            return trainerToUpdate;
+        }
+
+        public async Task<bool> UpdateTrainer(int id, TrainerToUpdateViewModel model, CancellationToken ct = default)
+        {
+            var trainer = await _trainerRepository.GetFirstOrDefualt(m => m.Id == id, true, ct);
+
+            if (trainer == null)
+            {
+                return false;
+            }
+
+            var isDuplicate = await _trainerRepository.AnyAsync(
+                m => m.Id != id && (m.Email == model.Email || m.Phone == model.Phone), ct);
+
+            if (isDuplicate)
+                return false;
+
+            _mapper.Map(model, trainer);
+
+            return await _trainerRepository.UpdateAsync(ct) > 0;
         }
     }
 }

@@ -66,6 +66,22 @@ namespace WebApplication2.Profiles
 
             CreateMap<Trainer, TrainerDetailsViewModel>().ForMember(des => des.Address, opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} -  {src.Address.City} - {src.Address.Street}"))
                 .ForMember(des => des.Date, opt => opt.MapFrom(src => src.DateOfBirth));
+
+            CreateMap<Trainer, TrainerToUpdateViewModel>()
+                .ForMember(des => des.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(des => des.City, opt => opt.MapFrom(src => src.Address.City))
+                .ForMember(des => des.Street, opt => opt.MapFrom(src => src.Address.Street));
+
+            CreateMap<TrainerToUpdateViewModel , Trainer>()
+                .ForMember(des => des.Name, opt => opt.Ignore())
+                .AfterMap((src, des) =>
+                {
+                    des.Address.BuildingNumber = src.BuildingNumber;
+                    des.Address.City = src.City;
+                    des.Address.Street = src.Street;
+                    des.UpdatedAt = DateTime.Now;
+                });
+
         }
     }
 }

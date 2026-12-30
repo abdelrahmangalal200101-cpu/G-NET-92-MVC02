@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebApplication2.Services.Classes;
 using WebApplication2.Services.Interfaces;
 using WebApplication2.ViewModels.Trainer;
 
@@ -26,6 +27,7 @@ namespace WebApplication2.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
 
         public async Task<IActionResult> Create(AddTrainerViewModel model, CancellationToken ct)
         {
@@ -68,5 +70,46 @@ namespace WebApplication2.Controllers
 
 
         }
+
+        [HttpGet]
+
+        public async Task<IActionResult> Edit (int id , CancellationToken ct)
+        {
+            if(id <= 0)
+            {
+                TempData["ErrorMessage"] = "Cant Find The Id";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var trainer = await _trainerServices.GetTrainerToUpdate(id, ct);
+
+            return View(trainer);
+            
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id , TrainerToUpdateViewModel model , CancellationToken ct)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var result = await _trainerServices.UpdateTrainer(id, model, ct);
+
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "Couldnt Update Trainer");
+                return View(model);
+            }
+
+
+            TempData["SuccessMessage"] = "Updated Succefully";
+            return RedirectToAction(nameof(Index));
+
+        }
+
+
     }
 }
